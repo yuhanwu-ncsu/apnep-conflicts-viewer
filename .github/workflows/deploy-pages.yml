@@ -1,0 +1,52 @@
+name: Validate and optionally deploy reviewed React viewer
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy only after exact artifact and source-scope acceptance
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: react-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - name: Install exact npm and locked packages
+        run: |
+          npm install --global npm@11.12.1
+          npm ci --no-audit --no-fund
+      - name: Build without regenerating scientific inputs
+        run: npm run build -- --outDir compiled
+      - name: Verify exact reviewed bytes and required notices
+        run: |
+          python3 scripts/check-release.py --self-test
+          python3 scripts/check-release.py compiled
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: compiled
+  deploy:
+    if: ${{ inputs.deploy }}
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

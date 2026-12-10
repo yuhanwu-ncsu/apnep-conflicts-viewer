@@ -1,0 +1,7 @@
+node_modules/
+compiled/
+dist/
+.vite-cache/
+test-results/
+playwright-report/
+__pycache__/

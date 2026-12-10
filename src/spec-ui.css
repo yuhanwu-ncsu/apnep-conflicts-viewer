@@ -1,0 +1,19 @@
+/* Optional 5203 reference trial, selected with ?ui=spec. */
+html[data-ui=spec] :is(.landing-source-card,.landing-interpretation,.info-content>.source-static,.cell-measures .popup-measure){border-left:5px solid var(--swiss-accent)}
+html[data-ui=spec] :is(.landing-source-card,.landing-interpretation,.info-content>.source-static,.cell-measures .popup-measure)::before{display:none}
+html[data-ui=spec] .landing-source-card .landing-card-label::before,html[data-ui=spec] .landing-interpretation .landing-card-label::before,html[data-ui=spec] .info-content .source-static :is(.source-kind,.source-heading)::before{content:none}
+html[data-ui=spec] .landing-source-card{padding:0}
+html[data-ui=spec] .landing-source-card .landing-card-label{padding:12px 20px}
+html[data-ui=spec] .landing-source-card h3{margin:0;padding:18px 20px 8px;font-size:20px}
+html[data-ui=spec] .landing-source-card>p:not(.source-credit){margin:0;padding:0 20px 18px}
+html[data-ui=spec] .landing-source-card .source-credit{margin:0;padding:12px 20px;background:#f8fafc}
+html[data-ui=spec] .landing-source-card>div:last-child{padding:12px 20px;background:#f8fafc}
+html[data-ui=spec] :is(.landing-source-card,.source-static) a{display:inline-block;border:1px solid #b6c5d2;border-radius:0;padding:6px 10px;margin:0 8px 4px 0;background:#fff;color:#31536a;text-decoration:underline;text-underline-offset:3px}
+html[data-ui=spec] .landing-source-card a:hover,html[data-ui=spec] .source-static a:hover{background:#edf3f7}
+html[data-ui=spec] .info-content>.source-static{padding:0}
+html[data-ui=spec] .info-content>.source-static>.source-heading{padding:14px 16px}
+html[data-ui=spec] .info-content .source-static .source-copy{padding:14px 16px}
+html[data-ui=spec] .info-content .source-static .source-credit{margin:14px -16px 0;padding:12px 16px;border-top:1px solid #dce4ea;background:#f8fafc}
+html[data-ui=spec] .info-content .source-static .source-links{margin:0 -16px -14px!important;padding:12px 16px;background:#f8fafc;gap:0}
+html[data-ui=spec] .info-content .source-static .source-kind{margin-bottom:6px}
+@media(forced-colors:active){html[data-ui=spec] :is(.landing-source-card,.landing-interpretation,.info-content>.source-static,.cell-measures .popup-measure){border-left-color:CanvasText}}

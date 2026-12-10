@@ -1,0 +1,905 @@
+{
+  "Fishing x Nursery Areas": {
+    "servicePair": "Fishing x Nursery Areas",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Fishing",
+        "description": "The Northeast Ocean Data Portal maps all-vessel Vessel Monitoring System (VMS) activity. Records can include transit and do not cover all fishing fleets.",
+        "links": [
+          {
+            "label": "VMS 2015–2019 product metadata",
+            "url": "https://www.northeastoceandata.org/wp-content/uploads/files/metadata/Themes/CommercialFishing/VMSCommercialFishingDensity_2022.pdf"
+          },
+          {
+            "label": "All-vessel 2015–2019 rendered service",
+            "url": "https://services.northeastoceandata.org/arcgis1/rest/services/OceanUses/VMS_All2015to2019/MapServer"
+          }
+        ],
+        "valueDescription": "Tracked commercial-vessel activity from the Vessel Monitoring System (VMS). Values are mean mapped activity categories from 1 to 5; records can include transit and do not cover all fishing fleets.",
+        "zeroValueLabel": "Unclassified",
+        "zeroStatus": "No mapped activity category is available. This does not establish an absence of fishing.",
+        "methodology": "Average valid rendered activity categories from 1 to 5 where their pixel centers fall within each cell. The categories cover unequal activity ranges, so the mean describes relative mapped activity, not a vessel count, hours of fishing or catch.",
+        "sourceCredit": "NROC / RPS — VMS vessel activity · 2015–2019",
+        "regeneratedMeasure": "For each usable rendered-map pixel, select the mapped activity category whose RGB (red, green and blue) color is closest to the pixel color.",
+        "regeneratedSupport": "Cells without a valid mapped activity category are unavailable. This does not establish absence of fishing, and the ordinal categories are not calibrated fishing effort.",
+        "sourceCreditNote": "Fishing activity from NOAA vessel monitoring records, 2015–2019. Values summarize mapped activity categories on a 1–5 scale; they do not measure fishing hours or catch.",
+        "referenceNote": "Northeast Regional Ocean Council (NROC) maintains the Portal. RPS is the product-processing consultancy; NOAA National Marine Fisheries Service (NMFS) supplied the 2015–2019 records. This analysis averages rendered categories 1–5, not standardized density, fishing hours or catch. The product notice calls for NROC/RPS credit and documented derivative processing. This release shares derived H3 values and tiles; it excludes the original PNG, source cache, density rasters and raw vessel positions. Cache access is distinct from a raw-data download. The original render/export date, extent and precise image/header product-variant linkage remain unconfirmed. Interpretation is the user's responsibility; this is not a legally binding determination."
+      },
+      "resource": {
+        "label": "Resource — Nursery Areas",
+        "description": "North Carolina Division of Marine Fisheries fishery nursery area designation, as a percent of cell area.",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://noaa.maps.arcgis.com/sharing/rest/content/items/671ea4b8ffc0456fa64b3d02d16e31fa/info/metadata/metadata.xml"
+          },
+          {
+            "label": "Data",
+            "url": "https://data-ncdenr.opendata.arcgis.com/datasets/ncdenr::fna-ncdmf/explore?location=34.803489%2C-76.689950%2C8.52"
+          },
+          {
+            "label": "Administrative scope — TIGER 2022 states",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2022/STATE/"
+          }
+        ],
+        "valueDescription": "Designated fishery nursery areas support young fish. Values show the percentage of this cell covered by mapped nursery areas.",
+        "sourceCredit": "NC Division of Marine Fisheries — Fishery Nursery Areas · Downloaded December 2026",
+        "sourceCreditNote": "North Carolina's designated fish nursery areas. Areas without a mapped designation may still provide nursery habitat.",
+        "regeneratedMeasure": "The percentage describes the selected NC DMF designation polygons, not all possible nursery habitat.",
+        "regeneratedSupport": "The inventory covers North Carolina; a boundary cell can include area outside that source scope. Zero mapped designation is not verified absence of nursery habitat.",
+        "methodology": "Intersect mapped nursery polygons with each whole H3 cell and express their summed area as a percentage of whole-cell area. Percentages below 0.1% are set to zero, and values are capped at 100%.",
+        "editionNote": "Fishery Nursery Areas records were extracted on December 4, 2026; the service was updated June 30, 2025. Extraction and service-update dates are distinct, and neither is an observation date.",
+        "referenceNote": "This official extraction contains 1,924 nursery polygons; it is not a recovered historical snapshot. The inventory covers North Carolina. Boundary cells can be only partly within its scope, and administrative boundaries do not establish survey completeness. A zero mapped designation does not confirm that nursery habitat is absent."
+      }
+    },
+    "interpretation": "High Fishing and High Nursery Areas indicate higher mapped vessel activity alongside greater nursery-area coverage in the same cell. The cell-level overlap does not show whether the vessel activity occurred inside the nursery boundaries.",
+    "stats": [
+      13.480141565080613,
+      27.829638273045507,
+      8.343057176196032,
+      0.1750291715285881
+    ],
+    "pressureUnit": "activity category, 1–5",
+    "resourceUnit": "% of cell",
+    "max": {
+      "pressure": 4.552182163187855,
+      "resource": 100.0
+    },
+    "breaks": {
+      "pressure_break_low": 1.537117903930131,
+      "pressure_break_high": 2.8066666666666666,
+      "resource_break_low": 3.163607118479029,
+      "resource_break_high": 16.208467674070167
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 1714,
+      "pressureHighCells": 477,
+      "resourceHighCells": 143,
+      "highHighCells": 3,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "fishing-nursery",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 1714,
+      "scientificJointEligibleRows": 1396,
+      "positiveSupportedPressureFitRows": 1429,
+      "positiveSupportedResourceFitRows": 430,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "VMS2015-19 source-valid rendered ordinal1-5 center mean; active nearest RGB decoder",
+      "resource": "Official NC DMF nursery designation intersection percent; new extraction2026-12-04",
+      "support": "Valid VMS rendered pixels and NC resource scope; ordinal category is not calibrated effort"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  },
+  "Vessel Count x Submerged Aquatic Vegetation": {
+    "servicePair": "Vessel Count x Submerged Aquatic Vegetation",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Vessel Count",
+        "description": "NOAA's Automatic Identification System (AIS) transit-count raster summarizes mapped vessel transits.",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://www.fisheries.noaa.gov/inport/item/79556"
+          },
+          {
+            "label": "Transit-count raster",
+            "url": "https://ocmgeodatastor1.blob.core.windows.net/marinecadastre/ais/aistransit/ais-transit-count-2025.tif"
+          }
+        ],
+        "valueDescription": "Vessel traffic tracked by the Automatic Identification System (AIS). Values sum mapped transit counts within this cell, not unique vessels; a vessel can contribute more than once.",
+        "sourceCredit": "NOAA — AIS transit counts · 2025",
+        "regeneratedMeasure": "The sampling unit is the source raster pixel; repeated vessel passages can contribute to the count.",
+        "regeneratedSupport": "Cells without valid AIS source pixels are unavailable. A source zero does not confirm absence of vessel activity.",
+        "methodology": "Sum valid transit-count raster pixels within each cell. The value is a sum of mapped transits, not unique vessels or reconstructed tracks.",
+        "sourceCreditNote": "",
+        "referenceNote": "Uses the 2025 Vessel Transit Counts product (InPort 79556), not AIS tracks (79504). Transit counts are not unique vessels; one vessel can contribute more than once."
+      },
+      "resource": {
+        "label": "Resource — Submerged Aquatic Vegetation",
+        "description": "North Carolina submerged aquatic vegetation (SAV) polygons describe mapped underwater vegetation as a percentage of cell area.",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://noaa.maps.arcgis.com/sharing/rest/content/items/c22775cb78ac4da6b02ade497c992570/info/metadata/metadata.xml"
+          },
+          {
+            "label": "Data",
+            "url": "https://data-ncdenr.opendata.arcgis.com/datasets/ncdenr::submerged-aquatic-vegetation-sav-2019-2020-mapping/explore"
+          }
+        ],
+        "valueDescription": "Submerged Aquatic Vegetation (SAV) forms underwater grass beds. Values show the percentage of this cell covered by mapped SAV.",
+        "sourceCredit": "NC DEQ / APNEP — Submerged Aquatic Vegetation · 2019–2020",
+        "regeneratedMeasure": "Overlapping source polygons remain in that sum; they are not merged into a union. This differs from the protected-area calculation.",
+        "regeneratedSupport": "The polygons represent the 2019–2020 mapping effort. Only visible SAV can be mapped, and uninterpretable imagery is excluded, limiting completeness. A zero mapped percentage does not confirm absence of SAV.",
+        "methodology": "Sum the NC SAV polygon areas within each whole H3 cell, express the sum as a percentage of whole-cell area, and cap it at 100%.",
+        "sourceCreditNote": "Only vegetation visible in usable imagery is mapped; unmapped areas may still contain SAV.",
+        "referenceNote": "The source is the NC DEQ/APNEP/NCDMF/NCDOT SAV 2019–2020 Mapping Effort. This comparison uses that historical analytical edition, without presenting it as the latest release. The current metadata has not been linked conclusively to this exact saved extraction and its use notice. Mapping is limited to visible SAV and excludes uninterpretable imagery. The source requests a currency check with APNEP; no such contact or confirmation is claimed."
+      }
+    },
+    "interpretation": "High Vessel Count and High Submerged Aquatic Vegetation indicate higher mapped vessel-transit counts alongside greater mapped SAV coverage in the same cell. The overlap does not establish that vessels affected the vegetation.",
+    "stats": [
+      17.097915847424304,
+      31.508739650413983,
+      4.461821527138914,
+      0.09199632014719411
+    ],
+    "pressureUnit": "transit counts",
+    "resourceUnit": "% of cell",
+    "max": {
+      "pressure": 553145.0,
+      "resource": 94.37545929368787
+    },
+    "breaks": {
+      "pressure_break_low": 452.0000000000001,
+      "pressure_break_high": 6257.333333333334,
+      "resource_break_low": 7.1796554464415205,
+      "resource_break_high": 33.215054775998006
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 2174,
+      "pressureHighCells": 685,
+      "resourceHighCells": 97,
+      "highHighCells": 2,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "ais-sav",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 2174,
+      "scientificJointEligibleRows": 2054,
+      "positiveSupportedPressureFitRows": 2054,
+      "positiveSupportedResourceFitRows": 290,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "AIS2025 transit-count pixel sums; not unique vessels",
+      "resource": "NC SAV2019-20 summed polygon intersection percent of whole H3; overlap cap100",
+      "support": "AIS source-valid pixels; SAV record-query area, source-footprint/zero qualification retained"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  },
+  "Community Vulnerability x Tourism": {
+    "servicePair": "Community Vulnerability x Tourism",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Community Vulnerability",
+        "description": "The CDC/ATSDR Social Vulnerability Index summarizes social and economic conditions that can affect how communities prepare for and recover from hazards.",
+        "links": [
+          {
+            "label": "SVI data and documentation — select 2022 U.S.",
+            "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html"
+          },
+          {
+            "label": "TIGER 2023 NC tract geometry",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_37_tract.zip"
+          },
+          {
+            "label": "TIGER 2023 VA tract geometry",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_51_tract.zip"
+          }
+        ],
+        "valueDescription": "Values average nationally ranked 2022 census-tract Social Vulnerability Index (SVI) percentiles, weighted by tract area within each cell, on a 0 to 100 scale. SVI describes social and economic conditions that can affect how communities prepare for and recover from hazards.",
+        "methodology": "Weight the national SVI 2022 tract percentiles by valid tract overlap and multiply by 100. The minimum data-coverage requirement is valid tract overlap covering at least 2% of whole H3 area.",
+        "sourceCredit": "CDC/ATSDR — Social Vulnerability Index · 2022 edition",
+        "regeneratedMeasure": "Census tracts are small statistical areas. Their national ranks are averaged into the cell value; the result is not a national ranking of grid cells or a percentage of vulnerable residents.",
+        "regeneratedSupport": "Cells below the minimum data-coverage requirement have an unavailable SVI value and scientific class 0, not a measured Low score.",
+        "sourceCreditNote": "Based on American Community Survey data from 2018–2022.",
+        "editionNote": "The Social Vulnerability Index 2022 edition contains national U.S. census-tract ranks based on ACS 2018–2022. Separate TIGER 2023 NC/VA tract geometry supplies the boundaries, not another SVI observation year.",
+        "referenceNote": "The NC and VA tract boundaries come from tl_2023_37_tract.zip and tl_2023_51_tract.zip. The linked tract directory also contains other states. The general product page alone does not verify the edition of an earlier local service extraction."
+      },
+      "resource": {
+        "label": "Resource — Tourism",
+        "description": "North Carolina beach and waterfront public access points mapped by the NC Division of Coastal Management, counted in each cell. The inventory covers North Carolina only and does not measure tourism use or access quality.",
+        "links": [
+          {
+            "label": "NC access metadata and notices",
+            "url": "https://www.arcgis.com/home/item.html?id=9d2caa9c1b4944e492a0359460b50270"
+          },
+          {
+            "label": "Data",
+            "url": "https://data-ncdenr.opendata.arcgis.com/datasets/ncdenr::dcm-beach-and-waterfront-access/explore?location=35.107534%2C-75.987008%2C12.64"
+          },
+          {
+            "label": "Administrative scope — TIGER 2022 states",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2022/STATE/"
+          }
+        ],
+        "valueDescription": "Mapped beach and waterfront public access points represent places to reach the coast. Values count NC access points in this cell; the inventory does not cover Virginia or measure tourism use.",
+        "zeroStatus": "No mapped NC access point counted in this cell. Outside the NC inventory footprint, this does not establish no access.",
+        "sourceCredit": "NC Division of Coastal Management — Beach and Waterfront Access · Downloaded December 2026",
+        "sourceCreditNote": "Listed North Carolina locations, not visits or access quality. Zero records do not establish that access is absent.",
+        "regeneratedMeasure": "Each source record counts as one access point. The count does not measure visitation, tourism use or access quality.",
+        "regeneratedSupport": "The inventory covers North Carolina. Boundary cells may include area outside its scope, and resources outside the NC inventory are unavailable. Administrative boundaries do not show that every access site was surveyed; zero recorded points do not confirm absence of access.",
+        "methodology": "Count the recorded NC public-access points assigned to each H3 cell.",
+        "editionNote": "Beach and Waterfront Access records were extracted on December 4, 2026; the service was updated November 23, 2026. Extraction and service-update dates are distinct, and neither is an observation date.",
+        "referenceNote": "The official extraction contains 910 access-point records and is not a recovered historical snapshot. Administrative boundaries describe the inventory scope, not a survey of every access site. Zero recorded sites do not establish that access is absent."
+      }
+    },
+    "interpretation": "High Community Vulnerability and High Tourism indicate higher social-vulnerability values alongside more mapped North Carolina public access points in the same cell. Point counts alone do not measure tourism demand, fairness of access or resident displacement.",
+    "stats": [
+      93.65316555249706,
+      33.33053409472623,
+      0.4618743701713134,
+      0.09237487403426269
+    ],
+    "pressureUnit": "0–100 scale",
+    "resourceUnit": "access points",
+    "max": {
+      "pressure": 99.72115758727719,
+      "resource": 16.0
+    },
+    "breaks": {
+      "pressure_break_low": 49.49,
+      "pressure_break_high": 76.24763283624117,
+      "resource_break_low": 1.0,
+      "resource_break_high": 2.0
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 11908,
+      "pressureHighCells": 3969,
+      "resourceHighCells": 55,
+      "highHighCells": 11,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "vulnerability-tourism",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 11908,
+      "scientificJointEligibleRows": 9657,
+      "positiveSupportedPressureFitRows": 11908,
+      "positiveSupportedResourceFitRows": 154,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "US-ranked2022 SVI tract-area mean percent score; ACS2018-22, TIGER2023, min2% valid tract coverage",
+      "resource": "Count of official NC DCM recorded access points, new extraction2026-12-04",
+      "support": "Guard-valid SVI plus available NC administrative resource scope; zero recorded is not verified absence"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  },
+  "Shoreline Erosion x Wetland Potential": {
+    "servicePair": "Shoreline Erosion x Wetland Potential",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Shoreline Erosion",
+        "description": "NC Division of Coastal Management oceanfront measuring lines, or transects, identify locations tagged as eroding.",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/ae6f8c2d2e214e8a91a64d2b48f2d084/info/metadata/metadata.xml"
+          },
+          {
+            "label": "Data",
+            "url": "https://www.arcgis.com/home/item.html?id=ae6f8c2d2e214e8a91a64d2b48f2d084"
+          }
+        ],
+        "valueDescription": "Measuring lines marked as eroding indicate mapped erosion along the coast. Values total their clipped length in this cell and its immediate neighbors, not shoreline length or retreat speed.",
+        "sourceCredit": "NC Division of Coastal Management — Oceanfront Erosion Transects · published 2020",
+        "methodology": "Clip the erosion-tagged transects to cells. Remove direct cell sums below 0.01 km before adding the cell and its immediate H3 neighbors.",
+        "regeneratedMeasure": "The result is kilometres of tagged measuring lines in and around the cell, not shoreline length, erosion severity or retreat speed.",
+        "regeneratedSupport": "Pressure is available only where the cell's NC area fraction exceeds 1e-8. This geographic inclusion rule does not establish that the whole cell was surveyed. Raw values outside that rule do not receive scientific classes.",
+        "sourceCreditNote": "NC's 2020 Oceanfront Erosion Rates release describes the 2019 update study.",
+        "referenceNote": "The Oceanfront Erosion Rates distribution was published in 2020 and describes a 2019 update study. The exact local ZIP used here has not been linked conclusively to that public use notice."
+      },
+      "resource": {
+        "label": "Resource — Wetland Potential",
+        "description": "NOAA Coastal Change Analysis Program (C-CAP) models wetland potential, averaged over valid land pixels.",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://www.fisheries.noaa.gov/inport/item/48357/iso19115"
+          },
+          {
+            "label": "Data",
+            "url": "https://coast.noaa.gov/digitalcoast/data/ccapwetland.html"
+          }
+        ],
+        "valueDescription": "Modeled wetland potential describes relative land wetness. Values average valid scores from 1 (low) to 9 (high).",
+        "zeroValueLabel": "Unscored",
+        "zeroStatus": "No wetland-potential score is available for this cell.",
+        "sourceCredit": "NOAA — C-CAP Wetland Potential · Dataset version: October 2020",
+        "sourceCreditNote": "Missing data and open water are excluded.",
+        "regeneratedMeasure": "The processed file used here is dated 20201030. Its categories are sampled with nearest-category clipping.",
+        "regeneratedSupport": "The land-score validity mask is independent of the NC geographic availability rule used for erosion.",
+        "methodology": "Average valid C-CAP categories 1–9 at pixel centers within each cell, excluding codes 0 and 10. Ordered categories are not equal physical increments or a calibrated probability.",
+        "editionNote": "The processed C-CAP Wetland Potential file used in this analysis is dated October 30, 2020 (20201030). This is a file/version date, not a common observation date; model-input dates vary.",
+        "referenceNote": "NOAA C-CAP National Wetland Potential is identified by InPort 48357. Code 0 means no data and code 10 means open water; neither contributes to the mean of scores 1–9."
+      }
+    },
+    "interpretation": "High Shoreline Erosion and High Wetland Potential indicate a larger mapped erosion-indicator value alongside higher modeled wetland potential. The erosion indicator sums clipped measuring-line lengths in and around the cell; it does not measure shoreline length or retreat speed.",
+    "stats": [
+      73.71608336610302,
+      0.8428464739144351,
+      33.244425477435186,
+      0.7148191614211031
+    ],
+    "pressureUnit": "km of measuring lines",
+    "resourceUnit": "mean score, 1–9",
+    "max": {
+      "pressure": 22.85881929162069,
+      "resource": 9.0
+    },
+    "breaks": {
+      "pressure_break_low": 1.3966919947894252,
+      "pressure_break_high": 4.954590507220503,
+      "resource_break_low": 4.086396715805188,
+      "resource_break_high": 6.008416389811739
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 9373,
+      "pressureHighCells": 79,
+      "resourceHighCells": 3116,
+      "highHighCells": 67,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "erosion-ccap",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 9373,
+      "scientificJointEligibleRows": 7835,
+      "positiveSupportedPressureFitRows": 237,
+      "positiveSupportedResourceFitRows": 9346,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "NC erosion-tagged transect km; direct0.01km cutoff before one-ring sum; presence proxy, not retreat severity",
+      "resource": "C-CAP retained20201030 source nearest categorical clip, valid land1-9 center mean; excludes0/10",
+      "support": "NC administrative pressure scope, not survey footprint; actual source-valid C-CAP pixels"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  },
+  "Salinity x Agriculture": {
+    "servicePair": "Salinity x Agriculture",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Soil Salinity",
+        "description": "USDA SSURGO map-unit ratings describe soil salinity through representative saturated-paste electrical conductivity (EC).",
+        "valueDescription": "Soil electrical conductivity (EC) indicates soil salinity. Values show the percentage of rated agricultural land with EC of at least 2 decisiemens per meter (dS/m).",
+        "methodology": "Electrical conductivity (EC), reported in decisiemens per meter (dS/m), indicates soil salinity. Representative saturated-paste ratings are combined for 0–30 cm (the upper 30 cm): depth layers contribute by thickness and soil components by their reported proportion in the map unit. The percentage is 100 × agricultural pixel centers rated EC ≥2 dS/m ÷ agricultural pixel centers with an EC rating. Low, Medium and High rank positive cell percentages; zero percentages also use Low. The Natural Resources Conservation Service (NRCS) calls ratings below 2 dS/m nonsaline, which does not mean salt-free. A zero share means the rated agricultural land has mapped ratings below 2 dS/m.",
+        "links": [
+          {
+            "label": "SSURGO soil data and metadata",
+            "url": "https://www.nrcs.usda.gov/resources/data-and-reports/soil-survey-geographic-database-ssurgo"
+          },
+          {
+            "label": "SSURGO Portal recipe/software",
+            "url": "https://www.nrcs.usda.gov/resources/data-and-reports/ssurgo-portal"
+          },
+          {
+            "label": "EC classification",
+            "url": "https://www.nrcs.usda.gov/sites/default/files/2025-04/Field-Book-for-Describing-and-Sampling-Soils-v4.pdf"
+          },
+          {
+            "label": "Soil data access — Web Soil Survey",
+            "url": "https://websoilsurvey.nrcs.usda.gov/"
+          },
+          {
+            "label": "Agricultural mask — Annual NLCD C1V2",
+            "url": "https://www.usgs.gov/data/annual-national-land-cover-database-nlcd-collection-1-products"
+          }
+        ],
+        "pixelAreaM2": 896.9144893322853,
+        "sourceCredit": "USDA NRCS — SSURGO soil survey · Soil survey versions: 2025",
+        "sourceCreditNote": "Ratings describe the upper 30 cm. Unrated soils and cells without agriculture remain separate unavailable cases.",
+        "regeneratedMeasure": "Agricultural 30 m pixel centers inherit their map-unit ratings. A cell with no mapped agricultural pixels differs from one with agricultural pixels but no EC ratings; neither has an available salinity percentage. Rated pixel coverage does not mean every soil component was rated.",
+        "regeneratedSupport": "Agricultural coverage uses a separate whole-cell denominator. The crop mask treats missing or outside pixels filled with zero as noncrop; that processing rule does not establish complete observations. These values do not establish saltwater intrusion.",
+        "editionNote": "SSURGO soil survey local catalog updates range from August 27 to September 25, 2025; they are not a common soil observation date. Portal 0.3.0.8 is the separate recipe/software edition. This comparison uses representative saturated-paste EC for 0–30 cm with EC ≥2 dS/m; the result is a percentage of rated agricultural pixels, not EC in dS/m. The crop mask is a separate NLCD 2025 C1V2 input using classes 81 (pasture/hay) and 82 (cultivated crops).",
+        "referenceNote": "Soil data, map-unit mapping and the Portal recipe are separate inputs. Only agricultural pixels with an EC rating enter the salinity percentage. Missing ratings and cells without agriculture remain different cases; rated pixel coverage does not mean all soil components were rated. No Portal code is distributed."
+      },
+      "resource": {
+        "label": "Resource — Agriculture",
+        "description": "Agricultural coverage includes pasture/hay (class 81) and cultivated crops (class 82), measured as a percentage of the cell.",
+        "links": [
+          {
+            "label": "Annual NLCD Collection 1.2 metadata",
+            "url": "https://www.usgs.gov/data/annual-national-land-cover-database-nlcd-collection-1-products"
+          },
+          {
+            "label": "Annual NLCD Collection 1.2 data release",
+            "url": "https://doi.org/10.5066/P94UXNTS"
+          }
+        ],
+        "valueDescription": "Agricultural land includes pasture/hay and cultivated crops. Values show the percentage of this cell mapped in those land-cover classes.",
+        "sourceCredit": "USGS — National Land Cover Database (NLCD) · Land cover: 2025 · Collection 1.2",
+        "regeneratedMeasure": "The mask samples NLCD 2025 C1V2 with nearest-category sampling. Pixel size, alignment and placement affect which pixel centers are allocated to each cell; the rebuilt grid allocation remains a documented method limitation.",
+        "regeneratedSupport": "Missing or outside mask pixels are filled with zero, the noncrop value. A computationally usable mask does not establish that every location was observed.",
+        "sourceCreditNote": "Missing or outside pixels are treated as noncrop, so those areas have uncertain coverage.",
+        "methodology": "Express agricultural class 81 and 82 pixels as a percentage of supported crop-mask pixels within each whole-H3 sampling domain.",
+        "editionNote": "National Land Cover Database (NLCD) land cover represents 2025, Collection 1.2/C1V2. The retained file is Annual_NLCD_LndCov_2025_CU_C1V2.zip, published June 30, 2026. Mapping year, collection/version and publication date have different roles.",
+        "referenceNote": "General land-cover pages include multiple products; the selected source here is NLCD 2025 C1V2. The inherited rule that fills missing or outside pixels as noncrop does not establish complete observation coverage."
+      }
+    },
+    "interpretation": "High Soil Salinity and High Agriculture indicate a higher salinity percentage on rated agricultural land alongside greater agricultural coverage of the same cell. The overlap does not establish saltwater intrusion or crop damage.",
+    "stats": [
+      76.94848604011011,
+      0.26573998364677026,
+      33.329926410466065,
+      0.04088307440719542
+    ],
+    "pressureUnit": "%",
+    "resourceUnit": "% of cell",
+    "max": {
+      "pressure": 100.0,
+      "resource": 100.0
+    },
+    "breaks": {
+      "pressure_break_low": 0.2471371815844824,
+      "pressure_break_high": 1.0018158374145316,
+      "resource_break_low": 15.395068918656571,
+      "resource_break_high": 36.03975248453029
+    },
+    "dataNote": "Soil salinity percentage uses agricultural land with soil ratings; agriculture percentage uses the whole cell. Unavailable soil ratings use the Low pressure color, not a measured zero.",
+    "pressureColumnLabel": "Soil salinity (%)",
+    "resourceColumnLabel": "Agriculture (% of cell)",
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 9784,
+      "pressureHighCells": 26,
+      "resourceHighCells": 3261,
+      "highHighCells": 4,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "agriculture-salinity",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 9784,
+      "scientificJointEligibleRows": 9777,
+      "positiveSupportedPressureFitRows": 78,
+      "positiveSupportedResourceFitRows": 9784,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "100*ge2/rated agricultural pixel centers; representative saturated-paste0-30cm EC>=2dS/m",
+      "resource": "NLCD2025 C1V2 classes81/82 whole-cell center percentage; fresh nearest categorical mask",
+      "support": "Rated agricultural denominator; separate whole-cell resource denominator; source filled0 mask policy retained; no intrusion claim"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details.",
+    "legacyServicePair": "Agriculture x Salinity"
+  },
+  "Sea Level Rise x Ferry Route": {
+    "servicePair": "Sea Level Rise x Ferry Route",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Sea Level Rise",
+        "description": "NOAA's historical North Carolina low-area polygons identify land below 2 ft above local MHHW with no direct ocean connection.",
+        "links": [
+          {
+            "label": "Current NC sea level rise catalog",
+            "url": "https://coast.noaa.gov/slrdata/Sea_Level_Rise_Vectors/NC/index.html"
+          },
+          {
+            "label": "NOAA SLR family metadata — includes low areas",
+            "url": "https://www.fisheries.noaa.gov/inport/item/48106/iso19115"
+          }
+        ],
+        "valueDescription": "Whole-cell percentage covered by historical North Carolina low-area polygons below 2 ft above local mean higher high water (MHHW), a high-tide reference level. These polygons have no direct ocean connection; they do not show connected flooding, observed exposure or impact.",
+        "sourceCredit": "NOAA — Sea Level Rise scenarios",
+        "sourceCreditNote": "Four North Carolina regions; Virginia is outside the source scope. For a cell crossing the state boundary, percentages use the whole cell, including the Virginia portion.",
+        "regeneratedMeasure": "This proxy describes low land at 2 ft above local MHHW. It does not estimate connected inundation, flood probability or impacts; invalid source-geometry/topology limitations still apply.",
+        "regeneratedSupport": "The low-land value is available where the NC area fraction exceeds 1e-8. This geographic inclusion rule is not evidence of complete hazard-survey coverage. There are 2,256 wholly VA cells with unavailable pressure and scientific class 0, and 94 NC/VA boundary cells included by this rule. Seven boundary cells have positive pressure; no positive pressure lies outside NC scope.",
+        "methodology": "Within each source layer, set cell-area percentages below 0.1% to zero before adding the layers. Cap the final sum of historical unconnected low2ft contributions at 100%. Overlapping source features remain in the area sums.",
+        "referenceLinks": [
+          {
+            "label": "Used Northern archive — historical low_2ft variant",
+            "url": "https://chs.coast.noaa.gov/htdata/Inundation/SLR/SLRdata/NC/NC_Northern_slr_data_dist.zip"
+          },
+          {
+            "label": "Used Middle1 archive — historical low_2ft variant",
+            "url": "https://chs.coast.noaa.gov/htdata/Inundation/SLR/SLRdata/NC/NC_Middle1_slr_data_dist.zip"
+          },
+          {
+            "label": "Used Middle2 archive — historical low_2ft variant",
+            "url": "https://chs.coast.noaa.gov/htdata/Inundation/SLR/SLRdata/NC/NC_Middle2_slr_data_dist.zip"
+          },
+          {
+            "label": "Used Southern2 archive — historical low_2ft variant",
+            "url": "https://chs.coast.noaa.gov/htdata/Inundation/SLR/SLRdata/NC/NC_Southern2_slr_data_dist.zip"
+          },
+          {
+            "label": "Administrative scope — TIGER 2022 states",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2022/STATE/"
+          }
+        ],
+        "referenceNote": "The four historical inputs were NC_Northern_slr_data_dist.zip / NC_N_low_2ft; NC_Middle1_slr_data_dist.zip / NC_M1_low_2ft; NC_Middle2_slr_data_dist.zip / NC_M2_low_2ft; and NC_Southern2_slr_data_dist.zip / NC_S2_low_2ft. All are hydrologically unconnected low areas at 2 ft above local MHHW. Their archives contain the same 2017 product-family metadata; the exact regional-layer edition and its notice have not been established. No VA archive was used. Partial NC/VA cells keep the whole-cell denominator, including the VA portion; NC administrative overlap is not evidence of a complete hazard survey. Legacy chs endpoints have the same content lengths as the local archives and Last-Modified dates of November 3, 2017. This supports historical edition linkage, but no remote archive body was downloaded and no remote hash was authenticated. Current coast-directory distributions have different lengths and April 14, 2026 dates. The size difference shows nonidentity; it does not identify which content or scenario, if any, changed. Availability in a current catalog does not establish the historical edition.\n\nOnly four North Carolina regions were used; no VA archive was used. The linked current NOAA catalog distributes newer files, not exact copies of the historical inputs. The archives share 2017 product-family metadata, while individual regional-layer editions remain unconfirmed."
+      },
+      "resource": {
+        "label": "Resource — Ferry routes and terminals",
+        "description": "U.S. DOT route and terminal records are combined into a unitless index.",
+        "links": [
+          {
+            "label": "Ferry census information",
+            "url": "https://www.bts.gov/NCFO"
+          },
+          {
+            "label": "Ferry route catalog",
+            "url": "https://data-usdot.opendata.arcgis.com/datasets/usdot::ferry-routes/explore"
+          },
+          {
+            "label": "Ferry terminal catalog",
+            "url": "https://data-usdot.opendata.arcgis.com/datasets/usdot::ferry-terminals/about"
+          }
+        ],
+        "valueDescription": "A unitless index combining mapped ferry route length and terminal counts. It does not measure passenger use, ferry disruption or service failure.",
+        "sourceCredit": "U.S. DOT — Ferry routes and terminals · 2019 data (2020 census)",
+        "regeneratedMeasure": "This mixed unitless index describes historical national-network records, not observed ferry use, disruption or service failure.",
+        "regeneratedSupport": "Ferry availability comes from finite national-network record-index values, including recorded zeros. The records do not establish complete real-world coverage or activity; zero recorded contributions do not confirm absence of ferry activity.",
+        "sourceCreditNote": "From the 2020 National Census of Ferry Operators, reporting 2019 data. A cell with no recorded ferry route or terminal may still have ferry activity.",
+        "methodology": "Remove route-length cell sums below 0.01 km. Divide the remaining route kilometres by their regional maximum, then add terminal count divided by its separate regional maximum.",
+        "referenceNote": "Both source types carry DATA_YEAR 2019 / CENSUS_YEAR 2020; these are not separate route and terminal observation years. Current catalog links provide product access and context, not authenticated downloads of the exact historical records used here. The current route catalog describes 2022 data compiled October 27, 2025; the terminal service describes the 2020 census with an October 16, 2024 compilation date. The historical extraction has not been linked conclusively to its exact edition and use notice, and record-query coverage is not verified real-world completeness."
+      }
+    },
+    "interpretation": "High Sea Level Rise and High Ferry routes and terminals indicate a larger mapped share of unconnected low-lying land under NOAA's 2-foot scenario alongside a higher ferry-route and terminal index in the same cell. The overlap does not establish terminal flooding or service disruption.",
+    "stats": [
+      11.340935902477389,
+      31.067961165048544,
+      2.496532593619972,
+      0.06934812760055478
+    ],
+    "pressureUnit": "% of cell",
+    "resourceUnit": "unitless index",
+    "max": {
+      "pressure": 81.56638663838619,
+      "resource": 1.319781871347002
+    },
+    "breaks": {
+      "pressure_break_low": 0.49929496902057946,
+      "pressure_break_high": 2.3107503981015567,
+      "resource_break_low": 0.22881751716438498,
+      "resource_break_high": 0.32652796610392965
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 1442,
+      "pressureHighCells": 448,
+      "resourceHighCells": 36,
+      "highHighCells": 1,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "ferry-low2ft-proxy",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 1442,
+      "scientificJointEligibleRows": 10459,
+      "positiveSupportedPressureFitRows": 1344,
+      "positiveSupportedResourceFitRows": 108,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "Historical unconnected low2ft source feature-area sum, per-layer0.1% noise, final cap100; not connected inundation or flooding",
+      "resource": "National DOT retained route_km_after0.01noise/regional_max + terminals/regional_max; mixed unitless historical record-query proxy",
+      "support": "NC administrative pressure scope; national retained network record-query resource support, not verified real-world completeness; topology/overlap/HH discrepancy retained; presentation Low separate from scientific0"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details.",
+    "dataNote": "Historical unconnected low2ft proxy and ferry records, not connected flooding, observed exposure or impact. Feature overlap, invalid-input topology and source completeness remain qualified. Scientific High–High is 1; the older report of 10 remains unresolved. Both route and terminal records carry data year 2019 and census year 2020; extraction/edition linkage remains qualified. Low-land pressure uses four NC regional archives only. Wholly VA cells are outside its pressure scope; partial NC/VA cells retain whole H3 denominators. Administrative scope is not hazard-survey completeness. A Low display color for an unavailable value remains separate from scientific class 0."
+  },
+  "Community Vulnerability x Conservation": {
+    "servicePair": "Community Vulnerability x Conservation",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Community Vulnerability",
+        "description": "The CDC/ATSDR Social Vulnerability Index summarizes social and economic conditions that can affect how communities prepare for and recover from hazards.",
+        "links": [
+          {
+            "label": "SVI data and documentation — select 2022 U.S.",
+            "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html"
+          },
+          {
+            "label": "TIGER 2023 NC tract geometry",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_37_tract.zip"
+          },
+          {
+            "label": "TIGER 2023 VA tract geometry",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_51_tract.zip"
+          }
+        ],
+        "valueDescription": "Values average nationally ranked 2022 census-tract Social Vulnerability Index (SVI) percentiles, weighted by tract area within each cell, on a 0 to 100 scale. SVI describes social and economic conditions that can affect how communities prepare for and recover from hazards.",
+        "methodology": "Weight the national SVI 2022 tract percentiles by valid tract overlap and multiply by 100. The minimum data-coverage requirement is valid tract overlap covering at least 2% of whole H3 area.",
+        "sourceCredit": "CDC/ATSDR — Social Vulnerability Index · 2022 edition",
+        "regeneratedMeasure": "Census tracts are small statistical areas. Their national ranks are averaged into the cell value; the result is not a national ranking of grid cells or a percentage of vulnerable residents.",
+        "regeneratedSupport": "Cells below the minimum data-coverage requirement have an unavailable SVI value and scientific class 0, not a measured Low score.",
+        "sourceCreditNote": "Based on American Community Survey data from 2018–2022.",
+        "editionNote": "The Social Vulnerability Index 2022 edition contains national U.S. census-tract ranks based on ACS 2018–2022. Separate TIGER 2023 NC/VA tract geometry supplies the boundaries, not another SVI observation year.",
+        "referenceNote": "The NC and VA tract boundaries come from tl_2023_37_tract.zip and tl_2023_51_tract.zip. The linked tract directory also contains other states. The general product page alone does not verify the edition of an earlier local service extraction."
+      },
+      "resource": {
+        "label": "Resource — Conservation",
+        "description": "U.S. Geological Survey (USGS) Protected Areas Database of the United States (PAD-US) 4.1, Gap Analysis Project (GAP) status 1–3 protected-area coverage, as a percentage of cell area. These categories do not establish public access.",
+        "links": [
+          {
+            "label": "PAD-US product metadata and downloads",
+            "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download"
+          },
+          {
+            "label": "PAD-US 4 data release",
+            "url": "https://doi.org/10.5066/P96WBCHS"
+          }
+        ],
+        "valueDescription": "Protected areas conserve land and habitat. Values show the percentage of this cell in PAD-US GAP status 1–3 areas; protected status does not establish public access.",
+        "sourceCredit": "USGS — PAD-US 4.1 · released March 2025",
+        "regeneratedMeasure": "Merge overlapping PAD-US 4.1 polygons with GAP status 1–3 before measuring their overlap with each whole H3 cell. Express the merged area as a percentage of the whole cell. Unlike SAV and the ferry low-land proxy, overlapping protected areas are counted only once.",
+        "regeneratedSupport": "Protected-area coverage and SVI use separate data-availability rules. Their scientific overlap classification requires both values.",
+        "sourceCreditNote": "Overlapping protected areas are counted once. Data are provided by USGS GAP and contributing partners.",
+        "referenceNote": "The exact archive used is PADUS4_1Geodatabase.zip. The DOI page describes the parent PAD-US 4 release and may point to other subversions; the selected 4.1 metadata/citation is dated March 31, 2025. Credit USGS GAP and contributing data partners."
+      }
+    },
+    "interpretation": "High Community Vulnerability and High Conservation indicate higher social-vulnerability values alongside greater protected-area coverage in the same cell. The overlap does not establish public access rights or community participation in managing those areas.",
+    "stats": [
+      94.25088478175384,
+      33.11915887850467,
+      13.843457943925234,
+      5.624165554072096
+    ],
+    "pressureUnit": "0–100 scale",
+    "resourceUnit": "% of cell",
+    "max": {
+      "pressure": 99.72115758727719,
+      "resource": 100.0
+    },
+    "breaks": {
+      "pressure_break_low": 49.49,
+      "pressure_break_high": 76.24763283624117,
+      "resource_break_low": 3.333164654655681,
+      "resource_break_high": 29.42493067363509
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 11984,
+      "pressureHighCells": 3969,
+      "resourceHighCells": 1659,
+      "highHighCells": 674,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "schema_version": "all8-r02-v1",
+    "candidateId": "vulnerability-conservation",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 11984,
+      "scientificJointEligibleRows": 11908,
+      "positiveSupportedPressureFitRows": 11908,
+      "positiveSupportedResourceFitRows": 4976,
+      "displayMask": "(pressure > 0) OR (resource > 0)",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "whole-h3",
+      "geometrySHA256": "0f8898f891efba1aa27e5c2da7366f6a446d4ba1fc42b8dda52a7f8723319d9b",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "US-ranked2022 SVI tract-area mean percent score; min2% coverage",
+      "resource": "PAD-US4.1 GAP1-3 union intersection percent of whole H3",
+      "support": "Guard-valid SVI; protected-area record query, not public access rights"
+    },
+    "displayMissingAsLow": true,
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  },
+  "__apnepRegionPath": "M 104.1 0.0 L 106.2 1.8 L 106.8 3.6 L 110.2 4.1 L 111.7 5.3 L 113.7 3.7 L 113.9 1.9 L 114.9 3.1 L 115.7 2.6 L 118.1 5.1 L 119.5 4.8 L 119.3 5.4 L 120.5 5.5 L 121.9 7.4 L 122.8 7.6 L 124.0 11.5 L 122.7 14.0 L 123.3 16.7 L 121.9 18.9 L 121.9 20.6 L 121.1 21.0 L 122.6 23.1 L 124.2 23.4 L 124.6 25.0 L 127.4 25.1 L 129.4 24.0 L 129.8 22.3 L 131.0 21.8 L 130.6 20.1 L 131.5 19.8 L 134.9 20.6 L 136.8 23.3 L 141.5 24.9 L 142.4 22.7 L 141.9 20.4 L 143.2 18.5 L 143.8 18.0 L 144.6 18.7 L 147.2 18.7 L 148.1 17.7 L 148.9 18.2 L 150.0 16.5 L 153.8 27.7 L 157.8 43.1 L 169.7 68.4 L 170.4 73.0 L 168.8 86.9 L 168.3 88.6 L 167.6 87.9 L 165.9 88.0 L 159.4 90.5 L 153.9 93.5 L 151.3 96.4 L 148.8 97.3 L 138.0 108.4 L 133.9 114.4 L 132.5 118.0 L 131.7 116.4 L 131.9 115.8 L 132.0 116.6 L 132.7 116.5 L 132.1 115.3 L 127.2 113.1 L 120.4 113.5 L 111.2 115.9 L 111.7 114.7 L 111.1 114.4 L 111.4 112.7 L 110.6 110.7 L 108.8 109.6 L 108.0 108.4 L 108.5 107.2 L 107.7 107.3 L 107.0 105.0 L 105.2 103.2 L 103.0 102.7 L 101.6 103.9 L 96.6 101.4 L 91.6 100.8 L 90.2 101.4 L 87.7 99.2 L 88.0 98.2 L 87.3 97.8 L 87.8 96.1 L 86.8 93.5 L 81.7 90.1 L 78.1 89.7 L 77.7 90.5 L 76.2 90.6 L 74.9 92.7 L 74.1 91.3 L 72.0 90.5 L 70.1 90.9 L 66.1 87.7 L 63.9 89.2 L 60.1 88.7 L 58.9 87.2 L 60.5 85.0 L 58.3 84.2 L 57.6 81.2 L 56.0 81.1 L 54.1 78.4 L 51.2 76.8 L 49.9 74.2 L 47.7 73.9 L 47.1 72.5 L 47.9 70.6 L 47.1 68.1 L 47.5 66.4 L 46.4 64.1 L 47.5 63.0 L 46.7 59.8 L 47.6 58.2 L 43.1 54.8 L 38.9 55.5 L 38.7 54.6 L 36.8 55.3 L 35.6 54.4 L 34.5 54.8 L 33.5 52.8 L 34.5 51.0 L 34.3 46.3 L 37.1 46.0 L 37.3 43.5 L 39.9 41.4 L 41.5 38.3 L 42.4 39.3 L 44.0 38.5 L 44.5 39.4 L 45.7 39.6 L 47.8 37.0 L 50.2 37.7 L 50.8 37.3 L 51.6 38.4 L 55.1 39.6 L 56.9 38.9 L 58.2 39.1 L 59.2 40.3 L 61.5 40.2 L 62.8 41.6 L 65.5 39.9 L 65.4 38.8 L 67.3 37.1 L 71.1 35.9 L 73.1 36.5 L 75.4 35.9 L 78.0 37.1 L 79.7 36.1 L 85.2 38.2 L 87.3 35.1 L 89.5 34.7 L 89.2 32.9 L 86.8 32.1 L 86.0 32.6 L 84.0 31.5 L 84.1 30.2 L 82.6 28.8 L 79.4 28.4 L 78.0 26.2 L 74.3 25.5 L 70.8 21.4 L 67.9 21.5 L 63.2 19.4 L 61.9 20.0 L 61.7 19.4 L 60.4 19.5 L 58.5 15.4 L 59.8 14.6 L 60.2 7.7 L 62.6 7.8 L 64.6 6.7 L 65.9 6.8 L 66.2 5.2 L 67.9 4.4 L 69.0 2.6 L 72.3 2.8 L 77.3 7.8 L 80.4 5.4 L 86.3 4.8 L 90.8 3.1 L 92.1 1.7 L 94.8 3.2 L 97.8 3.2 L 101.8 0.6 L 102.5 1.0 L 103.1 0.0 L 104.1 0.0 Z",
+  "Marsh Openness x Biomass Carbon": {
+    "servicePair": "Marsh Openness x Biomass Carbon",
+    "pressureUnit": "unvegetated : vegetated area",
+    "resourceUnit": "g C/m²",
+    "pressureDecimals": 4,
+    "coverageLabel": "Mapped habitat cells",
+    "source": {
+      "pressure": {
+        "label": "Pressure — Marsh Openness",
+        "valueDescription": "Marsh openness uses the USGS Unvegetated-to-Vegetated Ratio (UVVR). Values compare open water and bare ground with vegetated area within this cell's mapped marsh habitat; higher ratios indicate a more open marsh.",
+        "description": "USGS UVVR describes marsh openness from satellite-estimated bare-ground, water and vegetation fractions within a fixed National Wetlands Inventory (NWI) estuarine-emergent habitat reference.",
+        "methodology": "Bare-ground and water fractions are weighted by their intersected ground area within mapped marsh habitat. The pooled ratio is sum(area × (bare + water)) ÷ sum(area × vegetation), rather than an average of pixel ratios. Valid areas with zero vegetation still contribute bare ground and water to the numerator. If no vegetated area is represented, the ratio is undefined. A measured zero means vegetated area is present with no represented bare ground or water. Low, Medium and High rank positive ratios across the APNEP habitat cells; measured zeros also use Low. Values at a class boundary enter the upper class.",
+        "zeroStatus": "A genuine zero means no represented bare ground or water on valid support with a positive vegetation denominator.",
+        "sourceCredit": "USGS — Unvegetated-to-Vegetated Ratio (UVVR) · 2022 product · imagery from 2021–2023",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://www.usgs.gov/data/unvegetated-vegetated-ratio-uvvr-coastal-wetlands-conterminous-united-states-1985-2023"
+          },
+          {
+            "label": "Data",
+            "url": "https://doi.org/10.5066/P132GNMW"
+          },
+          {
+            "label": "NWI wetland habitat reference",
+            "url": "https://www.fws.gov/program/national-wetlands-inventory"
+          }
+        ],
+        "regeneratedMeasure": "Pixels stay on the UVVR dataset's original grid and are weighted by their overlap with mapped NWI E2EM habitat in the study-clipped H3 cell.",
+        "regeneratedSupport": "UVVR habitat area with valid pixels and area with missing pixels are summed separately; their sum is the raster-represented habitat area. Area-closure checks compare that partition sum, and a separate sum of all pixel–habitat overlaps, with the fixed habitat polygon area in EPSG:5070. Differences are raster area minus polygon area in m² and can be signed. They are separate from missing-data area, which is summed directly without total-minus-valid subtraction or clamping. UVVR and biomass use separate areas with valid data; no shared valid-pixel coverage was calculated.",
+        "sourceCreditNote": "A ratio cannot be calculated when usable data contain no vegetation; it is not assigned zero.",
+        "editionNote": "The Unvegetated-to-Vegetated Ratio (UVVR) Atlantic product targets 2022 using imagery from 2021–2023. Target year and imagery window are distinct.",
+        "referenceNote": "Uses LS_2022_UVVW_UVVR_Atlantic.zip and the unsimplified NWI E2EM habitat reference. The study boundary and clipped-cell domain are fixed for this analysis. The habitat reference is traced to the NOAA Office for Coastal Management CoastalWetland product (MarineCadastre/InPort 50447) through the retained CoastalWetland.zip and direct GPKG extraction recipe. That lineage identifies the product, not a new payload comparison or remote checksum. Matching Wetlands_Project_Metadata imagery dates and procedures remain unverified; catalog and ZIP dates are not local imagery dates. The identified study-boundary product is CGIA's 2004 APNEP/BasinPro8 public-domain distribution; exact linkage to the renamed local ZIP remains unproved."
+      },
+      "resource": {
+        "label": "Resource — Biomass Carbon",
+        "valueDescription": "Biomass carbon is carbon held in plant material above and below ground, including stems, leaves and roots. Values show estimated peak plant carbon per square metre of ground within this cell's mapped marsh habitat, averaged over areas with valid data.",
+        "description": "USGS provides modeled plant-carbon estimates for tidal herbaceous wetlands.",
+        "methodology": "Average the modeled carbon density within this cell's mapped marsh habitat, giving each source pixel weight according to the ground area it covers inside the habitat. Only areas with valid biomass data contribute to the average. The source already represents carbon per ground area, so no additional vegetation-cover adjustment is applied. Missing areas remain unavailable and are not assigned zero carbon. Values describe carbon density rather than the cell's total carbon amount. Low, Medium and High rank positive density values across APNEP cells with biomass data, independently of the openness classes. Values at a class boundary enter the upper class.",
+        "zeroStatus": "A valid modeled zero would remain a measured value; masked water and missing source support are never replaced with carbon zero.",
+        "sourceCredit": "USGS — Tidal Wetland Biomass Carbon · 2015 · plant carbon",
+        "links": [
+          {
+            "label": "Metadata",
+            "url": "https://www.usgs.gov/data/biomass-carbon-stock-and-net-primary-productivity-tidal-herbaceous-wetlands-conterminous"
+          },
+          {
+            "label": "Data",
+            "url": "https://doi.org/10.5066/P9I1PCLS"
+          },
+          {
+            "label": "NWI wetland habitat reference",
+            "url": "https://www.fws.gov/program/national-wetlands-inventory"
+          }
+        ],
+        "regeneratedMeasure": "Pixels are sampled on the biomass dataset's original grid in its own Albers coordinate system, using their ground-area overlap with the fixed mapped habitat.",
+        "regeneratedSupport": "For biomass, valid and missing pixel–habitat overlap areas are summed separately; their sum is the raster-represented area. Its area-closure checks compare that partition sum and a separate sum of all overlaps with habitat polygon area transformed into the biomass raster's Albers coordinate system. Differences are raster area minus that polygon area in m². Floating-point summation order can make the two signed residuals differ slightly. They are not missing-data amounts, ecological error estimates or shared UVVR/biomass areas. Missing area is summed directly, without subtraction or clamping; no shared valid-pixel coverage was calculated.",
+        "sourceCreditNote": "Soil carbon is excluded. This is carbon density, not the cell's total carbon stock.",
+        "editionNote": "The full official title is Biomass Carbon Stock and Net Primary Productivity in Tidal Herbaceous Wetlands of the Conterminous United States. This comparison uses its 2015 estuarine-emergent (EEM) variant: modeled peak aboveground and belowground plant carbon in g C/m² of ground area with valid data in the biomass dataset. It excludes soil carbon and is not total cell carbon stock. No additional vegetation multiplier is applied. Areas with valid biomass data need not be the same as areas with valid UVVR data.",
+        "referenceNote": "Uses BiomassC_CONUSTidalEEM_gCm2.tif.zip with the unsimplified NWI E2EM habitat reference. The habitat reference is traced to the NOAA Office for Coastal Management CoastalWetland product (MarineCadastre/InPort 50447) through the retained CoastalWetland.zip and direct GPKG extraction recipe. That lineage identifies the product, not a new payload comparison or remote checksum. Matching Wetlands_Project_Metadata imagery dates and procedures remain unverified; catalog and ZIP dates are not local imagery dates. The identified study-boundary product is CGIA's 2004 APNEP/BasinPro8 public-domain distribution; exact linkage to the renamed local ZIP remains unproved."
+      }
+    },
+    "interpretation": "High Marsh Openness and High Biomass Carbon indicate greater marsh openness alongside higher plant-carbon density in the same cell. The overlap does not establish carbon loss.",
+    "dataNote": "The habitat reference includes brackish and oligohaline wetlands; it does not establish current salt-marsh identity. Openness uses 2021–2023 imagery; biomass represents 2015. Each measure uses its own areas with valid data within the mapped habitat, not necessarily the same patches or year. Both products use vegetation-related information, so their association is not independent validation. Carbon values describe plant material, not soil carbon. Cells without mapped habitat are omitted. For display only, missing or undefined measures use the Low color on that axis; this is not a measured Low value. Cell details report valid area, including small or partial coverage, without extrapolating values to the whole cell.",
+    "breaks": {
+      "pressure_break_low": 0.38123853975131683,
+      "pressure_break_high": 0.6330331523696862,
+      "resource_break_low": 969.8136356801352,
+      "resource_break_high": 1091.1012223703335
+    },
+    "max": {
+      "pressure": 937.7305653900409,
+      "resource": 1486.0
+    },
+    "summary": {
+      "regionCells": 12715,
+      "mappedCells": 1257,
+      "pressureHighCells": 415,
+      "resourceHighCells": 378,
+      "highHighCells": 63,
+      "populationId": "all8-r02-provisional-eitherpositive7-habitatmarsh-h3r7"
+    },
+    "stats": [
+      9.885961462839166,
+      33.0151153540175,
+      30.071599045346062,
+      5.011933174224343
+    ],
+    "displayMissingAsLow": true,
+    "schema_version": "all8-r02-v1",
+    "candidateId": "marsh-openness-biomass",
+    "integrationCandidate": {
+      "version": "all8-20261208-r02",
+      "adopted": false,
+      "isolatedProvisional": true,
+      "researchManifestSHA256": "a28a72e0ac5971ac1017320edf5a059321b2b3874dba18332a5a607e2ec78a05"
+    },
+    "population": {
+      "canonicalRows": 12715,
+      "proposedDisplayRows": 1257,
+      "scientificJointEligibleRows": 1132,
+      "positiveSupportedPressureFitRows": 1246,
+      "positiveSupportedResourceFitRows": 1133,
+      "displayMask": "habitat_ha > 0",
+      "classification": "saved full-precision positive supported axis populations, independently fitted before joint filtering; supported zero Low, unsupported scientific0; equality at internal breaks upward",
+      "geometry": "study-clipped-h3",
+      "geometrySHA256": "942ed066f83f422ec2a64ce5d6d2941fcb1e9ae3add2378aac735662b48e1876",
+      "acceptance": false,
+      "displayScopeApproved": true
+    },
+    "analyticalMeasures": {
+      "pressure": "Atlantic target2022/imagery2021-23 pooled sum(area*(bare+water))/sum(area*vegetation), retaining V0 numerator",
+      "resource": "2015 EEM peak above/belowground plant carbon gC/m2 of independently valid native ground support",
+      "support": "Independent native supports; direct invalid-weight sums; no vegetation multiplier/shared-pixel claim; geometric closure retained"
+    },
+    "unclassifiedNote": "Unavailable axes use a Low display color only. Scientific class 0, support and status remain distinct from measured Low; read cell details."
+  }
+}
