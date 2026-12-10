@@ -3,7 +3,8 @@ import { ComparisonName } from "./comparison-name.jsx";
 import { comparisonName } from "./comparison-name.js";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Map as MapLibreMap } from 'maplibre-gl';
-import { homeView, MapKeyboardHelp } from './map-view.jsx';
+import { homeView } from './map-view.jsx';
+import { KeyboardCellExplorer } from './keyboard-cell-explorer.prototype.jsx';
 import { WorkspaceSkipLinks } from './workspace-skip-links.jsx';
 import { SearchButton, SiteInformation } from './site-information.jsx';
 import { NavigationIcon, ResetViewIcon, LegendIcon, HelpIcon } from './navigation-icons.jsx';
@@ -31,17 +32,20 @@ export function CategoryOverviewCard({ view, onOpen, disabled, visitedCategories
   </section>;
 }
 
-function OverviewMap({ collection, matches, selected, onSelect, camera, onError, api, title }) {
+function OverviewMap({ collection, matches, selected, onSelect, camera, onError, api, title, category, explorerKey, visible }) {
   const root=useRef(null),map=useRef(null),onSelectRef=useRef(onSelect),[ready,setReady]=useState(false);
   onSelectRef.current=onSelect;
+  const explorationCells=useMemo(()=>matches.map(({properties})=>({...properties,h3_index:properties.cellId})),[matches]);
+  const describeCell=cell=>`${overviewCountLabel(cell.highCount,category)}. ${category.indicators.map((indicator,index)=>`${indicator.name}: ${overviewIndicator(cell,index).level||overviewIndicator(cell,index).value}`).join('. ')}.`;
   useEffect(()=>{
     const instance=new MapLibreMap({container:root.current,...homeView,...camera.current,attributionControl:false,style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}},layers:[{id:'background',type:'background',paint:{'background-color':'#e8eef2'}},{id:'basemap',type:'raster',source:'osm',paint:{'raster-saturation':-1,'raster-brightness-min':0.32,'raster-brightness-max':1}}]}});
     map.current=instance;api.current=instance;
     if(import.meta.env.DEV)window.__apnepCategoryMap=instance;
-    const canvas=instance.getCanvas();canvas.setAttribute('aria-label',title+' interactive map');canvas.setAttribute('aria-describedby','category-map-help');
+    const canvas=instance.getCanvas();canvas.setAttribute('aria-label',title+' interactive map');canvas.setAttribute('aria-describedby','category-map-help category-cell-explorer-help');
     instance.on('load',()=>{
       instance.addSource('overview',{type:'geojson',data:collection});instance.addSource('selected',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       instance.addLayer({id:'overview-cells',type:'fill',source:'overview',paint:{'fill-color':['match',['get','highCount'],1,overviewColors[1],2,overviewColors[2],overviewColors[3]],'fill-opacity':0.95,'fill-outline-color':'#ffffff99'}});
+      instance.addLayer({id:'keyboard-cell-outline',type:'line',source:'overview',filter:['==',['get','cellId'],'__no_selection__'],paint:{'line-color':'#884100','line-width':3}});
       for(const[id,color,width]of[['overview-selection-halo','#fff',6],['overview-selection','#173f5f',3]])instance.addLayer({id,type:'line',source:'selected',paint:{'line-color':color,'line-width':width}});
       setReady(true);
     });
@@ -62,7 +66,7 @@ function OverviewMap({ collection, matches, selected, onSelect, camera, onError,
     map.current.getSource('selected').setData({type:'FeatureCollection',features:geometry?[{type:'Feature',geometry,properties:{}}]:[]});
   },[ready,matches,selected,collection]);
   useEffect(()=>{if(!ready)return;const instance=map.current;instance.addLayer({id:'overview-location',type:'circle',source:'selected',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':'#fff','circle-stroke-color':'#173f5f','circle-stroke-width':3}});},[ready]);
-  return <div className="overview-map-area"><div ref={root} className="map"/><MapKeyboardHelp map={ready?map.current:null} id="category-map-keyboard-status"/><p id="category-map-help" className="sr-only">Screen reader users need focus or interaction mode for map keys; NVDA+Space switches modes in NVDA. Arrow keys pan; plus and minus zoom; Tab leaves. Use Data table to select cells with the keyboard.</p><p className="overview-map-help" aria-hidden="true"><strong>Hint:</strong> <span className="map-hint-action"><kbd>Arrows</kbd> pan</span> · <span className="map-hint-action"><kbd>+</kbd> / <kbd>−</kbd> zoom</span> · Use <strong>Data table</strong> to select cells</p></div>;
+  return <div className="overview-map-area"><div ref={root} className="map"/><p id="category-map-help" className="sr-only">Screen reader users need focus or interaction mode for map keys; NVDA+Space switches modes in NVDA. Arrow keys pan; plus and minus zoom; Enter explores cells; Tab leaves. Data table is also available.</p><p className="overview-map-help" aria-hidden="true"><strong>Hint:</strong> <span className="map-hint-action"><kbd>Arrows</kbd> pan</span> · <span className="map-hint-action"><kbd>+</kbd> / <kbd>−</kbd> zoom</span> · <span className="map-hint-action"><kbd>Enter</kbd> explores cells</span> · <span className="map-hint-action"><kbd>Tab</kbd> leaves</span></p>{ready&&visible&&<KeyboardCellExplorer key={explorerKey} map={map.current} cells={explorationCells} describeCell={describeCell} outlineField="cellId" onSelect={cell=>onSelectRef.current(cell)} helpId="category-cell-explorer-help"/>}</div>;
 }
 
 export function CategoryOverview({ category, onCategoryChange, onBack, canReturnToViewer, onOpenComparison, memory, initialCell, comparisonDetails, comparisonPairs, logoUrl, pickerFocus, onMethods, methodsDialog }) {
@@ -176,7 +180,7 @@ export function CategoryOverview({ category, onCategoryChange, onBack, canReturn
       <div className="overview-workspace" data-panel-open={model.panelOpen}>
         <section className="overview-presentation" aria-label="Category results">
           <div id="overview-panel-map" className="overview-map-panel" role="tabpanel" aria-labelledby="overview-tab-map" hidden={model.display!=='map'}>
-            <OverviewMap collection={collection} matches={filtered} selected={model.selected} onSelect={cell=>select(cell,null)} camera={camera} onError={setMapError} api={mapApi} title={overviewTitle(category)}/>
+            <OverviewMap collection={collection} matches={filtered} selected={model.selected} onSelect={cell=>select(cell,null)} camera={camera} onError={setMapError} api={mapApi} title={overviewTitle(category)} category={category} explorerKey={`${model.filter}:${model.query}`} visible={model.display==='map'&&tourStep===null}/>
             <div className="overview-map-controls" role="group" aria-label="Map controls"><div className="overview-map-tools"><button data-guide-target="category-legend-toggle" id="overview-legend-toggle" type="button" aria-label={model.legendVisible?'Hide legend':'Show legend'} title="Legend" aria-expanded={model.legendVisible} aria-controls="overview-map-legend" onClick={toggleLegend}><LegendIcon/></button><button type="button" aria-label="Locate selected cell" title="Locate selected cell" disabled={!model.selected} onClick={locate}><NavigationIcon kind="locate"/></button></div><div className="overview-zoom-controls"><button type="button" aria-label="Zoom in" title="Zoom in" onClick={()=>mapApi.current?.zoomIn({duration:0})}>+</button><button type="button" aria-label="Zoom out" title="Zoom out" onClick={()=>mapApi.current?.zoomOut({duration:0})}>−</button><button type="button" aria-label="Reset extent" title="Reset extent" onClick={()=>mapApi.current?.jumpTo({...homeView,bearing:0,pitch:0})}><ResetViewIcon/></button></div></div>
             {model.legendVisible&&<section data-guide-target="category-legend" id="overview-map-legend" className="overview-map-legend" role="region" aria-labelledby="overview-legend-title" tabIndex={0}>
               <h2 id="overview-legend-title">{category.id==='community'?'High community & marsh indicators':'High pressure indicators'}</h2>

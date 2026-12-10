@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Marker } from "maplibre-gl";
 import { matchesFilter, validateResults } from "./results.js";
 import { displayIncluded } from './integration-schema.js';
@@ -6,8 +6,7 @@ import { mapReadingArea } from "./map-reading-area.js";
 import { nextDirectionalCell } from "./keyboard-cells.js";
 import { axisLevelText, overlapClassText } from "./axis-status.js";
 
-// Local preview experiment: validate the interaction before extending it to linked summary maps.
-export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, onSelect, helpId }) {
+export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, onSelect, helpId, cells, describeCell, outlineField = "h3_index" }) {
   const [active, setActive] = useState(false);
   const [showFocusHelp, setShowFocusHelp] = useState(() => document.activeElement === map.getCanvas());
   useEffect(() => {
@@ -26,29 +25,39 @@ export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, on
   const select = useRef(onSelect);
   select.current = onSelect;
   const points = (cells) => cells.map((cell) => ({ ...map.project([cell.longitude, cell.latitude]), cell }));
+  const startPreview = available => {
+    const area = mapReadingArea(map);
+    const visible = points(available).filter(({ x, y }) => area && x >= area.left && y >= area.top && x <= area.right && y <= area.bottom);
+    const center = area ? { x: (area.left + area.right) / 2, y: (area.top + area.bottom) / 2 } : { x: 0, y: 0 };
+    const nearest = visible.reduce((best, point) => !best || Math.hypot(point.x - center.x, point.y - center.y) < Math.hypot(best.x - center.x, best.y - center.y) ? point : best, null);
+    showPreview(nearest?.cell || null);
+  };
 
   useEffect(() => {
     if (!active) { followPreview.current = false; showPreview(null); return; }
     const controller = new AbortController();
     setRecords(null);
     setError(false);
-    const filename = pair.file.split("/").pop().replace(/\.geojson$/, ".results.json");
-    fetch(new URL(`./data/${filename}`, document.baseURI), { signal: controller.signal })
+    const filename = pair?.file.split("/").pop().replace(/\.geojson$/, ".results.json");
+    const load = cells ? Promise.resolve(cells) : fetch(new URL(`./data/${filename}`, document.baseURI), { signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error("Unavailable"); return response.json(); })
-      .then(rows=>validateResults(rows,pair.schema_version).filter(displayIncluded))
+      .then(rows=>validateResults(rows,pair.schema_version).filter(displayIncluded).filter(cell=>matchesFilter(cell,filter)));
+    load
       .then((data) => {
-        const available = data.filter((cell) => matchesFilter(cell, filter));
+        if (controller.signal.aborted) return;
+        const available = data;
         setRecords(available);
-        const area = mapReadingArea(map);
-        const inFrame = points(available).filter(({ x, y }) => x >= 0 && y >= 0 && x <= map.getCanvas().clientWidth && y <= map.getCanvas().clientHeight);
-        const visible = inFrame.filter(({ x, y }) => area && x >= area.left && y >= area.top && x <= area.right && y <= area.bottom);
-        const center = area ? { x: (area.left + area.right) / 2, y: (area.top + area.bottom) / 2 } : { x: 0, y: 0 };
-        const nearest = visible.reduce((best, point) => !best || Math.hypot(point.x - center.x, point.y - center.y) < Math.hypot(best.x - center.x, best.y - center.y) ? point : best, null);
-        showPreview(nearest?.cell || null);
+        if (!cells) startPreview(available);
       })
       .catch((failure) => { if (failure.name !== "AbortError") setError(true); });
     return () => controller.abort();
-  }, [active, retry]);
+  }, [active, retry, cells]);
+
+  useLayoutEffect(() => {
+    if (active && records && cells) startPreview(records);
+  }, [active, records, cells]);
+
+  const description = cell => describeCell ? describeCell(cell) : `Pressure ${axisLevelText(cell, info, "pressure")}. Resources ${axisLevelText(cell, info, "resource")}.`;
 
   useEffect(() => {
     const canvas = map.getCanvas();
@@ -90,12 +99,12 @@ export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, on
     element.className = "keyboard-cell-cursor";
     element.setAttribute("aria-hidden", "true");
     const marker = new Marker({ element }).setLngLat([preview.longitude, preview.latitude]).addTo(map);
-    if (map.getLayer("keyboard-cell-outline")) map.setFilter("keyboard-cell-outline", ["==", ["get", "h3_index"], preview.h3_index]);
+    if (map.getLayer("keyboard-cell-outline")) map.setFilter("keyboard-cell-outline", ["==", ["get", outlineField], preview.h3_index]);
     let frame;
     const keepVisible = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (!followPreview.current || !map.getCanvas().closest('.map-viewport')?.matches(':focus-within')) return;
+        if (!followPreview.current || !map.getCanvas().closest('.map-viewport,.overview-map-area')?.matches(':focus-within')) return;
         const area = mapReadingArea(map);
         if (!area) return;
         const point = map.project([preview.longitude, preview.latitude]);
@@ -105,18 +114,18 @@ export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, on
       });
     };
     keepVisible();
-    const workspace = map.getCanvas().closest('.map-first-workspace');
+    const workspace = map.getCanvas().closest('.map-first-workspace,.overview-workspace');
     const resize = new ResizeObserver(keepVisible);
     resize.observe(map.getCanvas());
     const changes = new MutationObserver(() => {
-      for (const node of workspace.querySelectorAll('.floating-panel,.map-legend-anchor,.cell-explorer,.maplibregl-ctrl-attrib')) resize.observe(node);
+      for (const node of workspace.querySelectorAll('.floating-panel,.map-legend-anchor,.cell-explorer,.maplibregl-ctrl-attrib,.overview-details,.overview-map-legend')) resize.observe(node);
       keepVisible();
     });
     changes.observe(workspace, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'data-information-open'] });
     map.on('resize', keepVisible); map.on('moveend', keepVisible); map.getCanvas().addEventListener('focus', keepVisible);
     window.addEventListener('scroll', keepVisible, true);
     // A later boundary key can supersede this preview before or after its effect runs.
-    const timer = setTimeout(() => { if (announcementPreview.current === preview) setAnnouncement(`Preview cell. Pressure ${axisLevelText(preview, info, "pressure")}. Resources ${axisLevelText(preview, info, "resource")}. Enter selects and opens details.`); }, 200);
+    const timer = setTimeout(() => { if (announcementPreview.current === preview) setAnnouncement(`Preview cell. ${description(preview)} Enter selects and opens details.`); }, 200);
     return () => {
       clearTimeout(timer);
       cancelAnimationFrame(frame); resize.disconnect(); changes.disconnect(); map.off('resize', keepVisible); map.off('moveend', keepVisible); map.getCanvas().removeEventListener('focus', keepVisible); window.removeEventListener('scroll', keepVisible, true);
@@ -130,11 +139,11 @@ export function KeyboardCellExplorer({ map, pair, info, filter, selectedCell, on
     <p id={helpId} className="sr-only">{keyboardHint}</p>
     {/* Keep the live region mounted outside the visually hidden exploration panel. */}
     <p id={`${helpId}-status`} className="sr-only keyboard-cell-status" role="status" aria-live="polite" aria-atomic="true">{!active ? showFocusHelp ? "Map keyboard controls: screen reader users need focus or interaction mode. In NVDA, press NVDA+Space if needed. Enter explores cells; Data table is also available." : "" : error ? "" : !records ? "Loading cells for exploration." : !preview ? "No cell preview is available in this map area. Press Escape, pan or hide panels, then Enter to try again. Data table remains available." : announcement}</p>
-    <section className="cell-explorer" data-active={active} aria-label="Keyboard cell exploration prototype">
+    <section className="cell-explorer" data-active={active} data-ready={Boolean(records)} aria-label="Explore map cells">
     {active && <strong className="cell-explorer-mode">Explore cells · preview before selecting</strong>}
     {active && <p><strong>Hint:</strong> <span className="map-hint-action"><kbd>Arrows</kbd> preview and center cells</span> · <span className="map-hint-action"><kbd>Enter</kbd> selects</span> · <span className="map-hint-action"><kbd>Escape</kbd> pans</span> · <span className="map-hint-action"><kbd>Tab</kbd> leaves the canvas.</span> </p>}
     {active && <>
-      {error ? <p role="alert">Cell exploration could not load. <button type="button" onClick={() => { setRetry((value) => value + 1); map.getCanvas().focus(); }}>Retry exploration</button> Escape returns to panning; Data table is also available.</p> : !records ? <p>Loading cells for exploration…</p> : !preview ? <p>No cell preview is available in this map area. Press Escape, pan or hide panels, then Enter to try again. Data table remains available.</p> : <button type="button" className="cell-explorer-preview" onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setActive(false); requestAnimationFrame(() => map.getCanvas().focus()); } }} aria-label={`Select preview cell. Pressure ${axisLevelText(preview, info, "pressure")}. Resources ${axisLevelText(preview, info, "resource")}.`} onClick={() => { map.getCanvas().focus(); select.current({ ...preview, mapPosition: [preview.longitude, preview.latitude] }); }}><strong>Preview: <code>{preview.h3_index}</code></strong><span>{overlapClassText(preview, info)}</span><small>Select preview · opens cell details</small></button>}
+      {error ? <p role="alert">Cell exploration could not load. <button type="button" onClick={() => { setRetry((value) => value + 1); map.getCanvas().focus(); }}>Retry exploration</button> Escape returns to panning; Data table is also available.</p> : !records ? <p>Loading cells for exploration…</p> : !preview ? <p>No cell preview is available in this map area. Press Escape, pan or hide panels, then Enter to try again. Data table remains available.</p> : <button type="button" className="cell-explorer-preview" onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setActive(false); requestAnimationFrame(() => map.getCanvas().focus()); } }} aria-label={`Select preview cell. ${description(preview)}`} onClick={() => { map.getCanvas().focus(); select.current({ ...preview, mapPosition: [preview.longitude, preview.latitude] }); }}><strong>Preview: <code>{preview.h3_index}</code></strong><span>{describeCell ? description(preview) : overlapClassText(preview, info)}</span><small>Select preview · opens cell details</small></button>}
     </>}
   </section></>;
 }

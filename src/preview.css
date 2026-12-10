@@ -410,6 +410,12 @@
 
 .cell-explorer{display:none;position:absolute;z-index:3;top:12px;left:12px;max-width:min(310px,calc(100% - 84px));padding:8px;border:1px solid #bccbd7;border-radius:10px;background:#fffffff5;color:#263442;box-shadow:0 2px 8px #173f5f18}
 .map-viewport:focus-within .cell-explorer[data-active=true]{display:block}
+.overview-map-area:focus-within .cell-explorer[data-active=true]{display:block}
+.overview-map-area:has(.cell-explorer[data-active=true])>.overview-map-help{display:none}
+@media(max-width:759px),(max-width:1100px) and (orientation:portrait),(max-height:599px) and (orientation:landscape){
+ .overview-map-area .cell-explorer{top:62px;max-height:calc(100% - 74px)}
+ .overview-map-panel:has(.cell-explorer[data-active=true]) .overview-map-legend{visibility:hidden}
+}
 .cell-explorer-mode{font-size:12px;color:#713600}
 .cell-explorer p:not(.sr-only){font-size:12px;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}
 .cell-explorer .cell-explorer-preview{display:block;width:100%;margin-top:8px;padding:8px;text-align:left;font:inherit;font-size:12px;line-height:1.6;border:1px solid #bccbd7;border-radius:6px;background:#f5f8fa;color:inherit;overflow-wrap:anywhere}
@@ -1036,8 +1042,7 @@ html:has(.methods-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
  .overview-zoom-controls{flex-direction:row}
 }
 
-.overview-presentation:has(.overview-map-panel:not([hidden]))>.overview-map-footer{position:absolute;z-index:3;bottom:0;left:0;right:0;background:#fffffff2}
-.overview-map-controls{bottom:50px}
+.overview-map-controls{bottom:14px}
 @media(max-width:759px),(max-width:1100px) and (orientation:portrait){
  .overview-map-footer{min-height:52px}
  .overview-details{bottom:62px;max-height:calc(60% - 52px)}
@@ -1339,7 +1344,8 @@ html:has(.methods-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
  .map-first-app:not(.summary-open){height:auto;min-height:100dvh;grid-template-rows:auto minmax(240px,1fr)}
  .map-first-app:not(.summary-open)>.map-first-main{min-height:240px}
  .category-overview-page{height:auto;min-height:100dvh}
- .overview-workspace{flex:1 0 240px;min-height:240px}
+ .overview-workspace{flex:1 0 300px;min-height:300px}
+ .overview-map-panel{min-height:240px}
 }
 
 .cell-explorer{max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
